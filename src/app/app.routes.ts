@@ -12,6 +12,8 @@ import { ContactUsComponent } from './pages/contact-us/contact-us.component';
 import { ChildDetailsComponent } from './pages/child-details/child-details.component';
 import { AboutUsComponent } from './pages/about-us/about-us.component';
 import { DonateComponent } from './pages/donate/donate.component';
+import { NewslettersComponent } from './pages/newsletters/newsletters.component';
+import { NewsletterDetailsComponent } from './pages/newsletter-details/newsletter-details.component';
 
 export const routes: Routes = [
     { path: '', component: HomeComponent },
@@ -26,6 +28,8 @@ export const routes: Routes = [
     { path: 'programs/nursery-school', component: NurserySchoolComponent },
     { path: 'programs/mungusi-women', component: MungusiWomenComponent },
     { path: 'programs/farming-gods-way', component: FarmingGodsWayComponent },
+    { path: 'newsletters', component: NewslettersComponent },
+    { path: 'newsletters/:slug', component: NewsletterDetailsComponent },
     { path: 'contact', component: ContactUsComponent },
     { path: '**', redirectTo: '', pathMatch: 'full' }
 ];

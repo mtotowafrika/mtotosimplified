@@ -1,0 +1,52 @@
+<app-page-banner [title]="'Newsletters'"
+  [backgroundImage]="'assets/images/newsletters/2026-12-10-demonstration-farm/gallery-2.jpg'"></app-page-banner>
+
+<div class="container my-5" *ngIf="articles$ | async as articles">
+
+
+  @if (articles.length > 0) {
+  <div class="row g-4">
+    @for (article of articles; track article.slug) {
+    <div class="col-md-6 col-lg-4">
+      <a [routerLink]="['/newsletters', article.slug]"
+        class="card newsletter-card h-100 text-decoration-none text-dark">
+        <img [src]="article.storyPhoto" class="card-img-top" [alt]="article.title" />
+        <div class="card-body d-flex flex-column">
+          <div class="article-meta text-muted small mb-2">
+            <span>
+              <i class="bi bi-calendar3 me-1"></i>
+              {{ article.date | date: 'longDate' }}
+            </span>
+          </div>
+
+          <h4 class="card-title fw-bold mb-1">{{ article.title }}</h4>
+
+          @if (article.subtitle) {
+          <p class="text-danger small fw-medium mb-2">
+            {{ article.subtitle }}
+          </p>
+          }
+
+          <p class="card-text text-muted flex-grow-1">
+            {{ getExcerpt(article) }}
+          </p>
+
+          <div class="pt-3 border-top d-flex justify-content-between align-items-center">
+            <small class="text-muted">
+              <i class="bi bi-person-fill me-1"></i>{{ article.writtenBy }}
+            </small>
+            <span class="btn btn-danger btn-sm rounded-pill px-3">
+              Read More <i class="bi bi-arrow-right ms-1"></i>
+            </span>
+          </div>
+        </div>
+      </a>
+    </div>
+    }
+  </div>
+  } @else {
+  <div class="text-center py-5">
+    <p class="lead text-muted">No newsletter articles published yet.</p>
+  </div>
+  }
+</div>

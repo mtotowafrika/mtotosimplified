@@ -1,0 +1,32 @@
+.newsletter-card {
+  border: none;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: var(--white);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  }
+
+  .card-img-top {
+    height: 230px;
+    object-fit: cover;
+  }
+
+  .card-title {
+    color: var(--black);
+  }
+
+  .btn-danger {
+    background-color: var(--red);
+    border-color: var(--red);
+
+    &:hover {
+      background-color: var(--red-dark);
+      border-color: var(--red-dark);
+    }
+  }
+}

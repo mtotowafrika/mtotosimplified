@@ -1,0 +1,189 @@
+@if (article) {
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="mb-4">
+          <a
+            routerLink="/newsletters"
+            class="btn btn-dark rounded-pill px-4 py-2"
+          >
+            <i class="bi bi-arrow-left me-2"></i>Back to Newsletters
+          </a>
+        </div>
+
+        <article class="card article-sheet border-0 shadow-sm p-4 p-md-5">
+          <header class="mb-4">
+            <h1 class="fw-bold display-6 text-dark mb-2">
+              {{ article.title }}
+            </h1>
+
+            @if (article.subtitle) {
+              <p class="lead text-danger fw-medium mb-3">
+                {{ article.subtitle }}
+              </p>
+            }
+
+            <div class="article-byline d-flex flex-wrap gap-3 text-muted small pt-2 border-top">
+              <span>
+                <i class="bi bi-person-fill me-1"></i>
+                <strong>Written by:</strong> {{ article.writtenBy }}
+                @if (article.authorEmail) {
+                  <span>
+                    (<a
+                      [href]="'mailto:' + article.authorEmail"
+                      class="text-decoration-none"
+                      >{{ article.authorEmail }}</a
+                    >)
+                  </span>
+                }
+              </span>
+              <span>
+                <i class="bi bi-calendar3 me-1"></i>
+                <strong>Date:</strong> {{ article.date | date: 'longDate' }}
+              </span>
+            </div>
+          </header>
+
+          <figure class="mb-4">
+            <img
+              [src]="article.storyPhoto"
+              [alt]="article.title"
+              class="img-fluid rounded-3 w-100 story-photo"
+            />
+          </figure>
+
+          <section class="article-body">
+            @for (paragraph of article.paragraphs; track $index) {
+              <p>
+                @for (segment of tokenizeParagraph(paragraph); track $index) {
+                  @if (segment.href) {
+                    <a
+                      [href]="segment.href"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >{{ segment.text }}</a
+                    >
+                  } @else {
+                    {{ segment.text }}
+                  }
+                }
+              </p>
+            }
+          </section>
+
+          @if (galleryPhotos.length > 0) {
+            <section class="article-gallery mt-5 pt-4 border-top">
+              <h4 class="fw-bold mb-3">Photo Gallery</h4>
+              <div class="row g-3">
+                @for (photo of galleryPhotos; track $index) {
+                  <div class="col-6 col-md-4">
+                    <button
+                      type="button"
+                      class="gallery-thumb btn p-0 border-0 w-100 position-relative overflow-hidden rounded-3"
+                      (click)="openLightbox($index)"
+                      [attr.aria-label]="photo.caption || 'Expand photo ' + ($index + 1)"
+                    >
+                      <img
+                        [src]="photo.src"
+                        [alt]="photo.caption || article.title + ' photo ' + ($index + 1)"
+                        class="img-fluid w-100 h-100"
+                      />
+                      <span class="gallery-zoom-badge">
+                        <i class="bi bi-arrows-fullscreen"></i>
+                      </span>
+                    </button>
+                  </div>
+                }
+              </div>
+            </section>
+          }
+
+          <footer class="mt-5 pt-4 border-top d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <a
+              routerLink="/newsletters"
+              class="btn btn-dark rounded-pill px-4 py-2"
+            >
+              <i class="bi bi-arrow-left me-2"></i>Back to Newsletters
+            </a>
+            <a
+              routerLink="/donate"
+              class="btn btn-danger rounded-pill px-4 py-2"
+            >
+              <i class="bi bi-heart-fill me-2"></i>Support This Work
+            </a>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="container my-5 text-center py-5">
+    <h2 class="fw-bold mb-3">Article Not Found</h2>
+    <p class="lead text-muted mb-4">
+      The newsletter article you are looking for could not be found.
+    </p>
+    <a routerLink="/newsletters" class="btn btn-dark rounded-pill px-4 py-2">
+      <i class="bi bi-arrow-left me-2"></i>Back to Newsletters
+    </a>
+  </div>
+}
+
+@if (activePhotoIndex !== null && galleryPhotos[activePhotoIndex]; as activePhoto) {
+  <div
+    class="lightbox-backdrop"
+    role="dialog"
+    aria-modal="true"
+    (click)="closeLightbox()"
+  >
+    <button
+      type="button"
+      class="lightbox-close btn btn-light rounded-circle"
+      aria-label="Close photo"
+      (click)="closeLightbox(); $event.stopPropagation()"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    @if (galleryPhotos.length > 1) {
+      <button
+        type="button"
+        class="lightbox-nav lightbox-prev btn btn-light rounded-circle"
+        aria-label="Previous photo"
+        (click)="prevPhoto(); $event.stopPropagation()"
+      >
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    }
+
+    <div class="lightbox-content text-center" (click)="$event.stopPropagation()">
+      <img
+        [src]="activePhoto.src"
+        [alt]="activePhoto.caption || 'Expanded gallery photo'"
+        class="img-fluid rounded shadow-lg lightbox-image"
+      />
+      @if (activePhoto.caption || galleryPhotos.length > 1) {
+        <div class="text-white mt-3 small">
+          @if (activePhoto.caption) {
+            <p class="mb-1">{{ activePhoto.caption }}</p>
+          }
+          @if (galleryPhotos.length > 1) {
+            <span class="opacity-75">
+              {{ activePhotoIndex + 1 }} / {{ galleryPhotos.length }}
+            </span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (galleryPhotos.length > 1) {
+      <button
+        type="button"
+        class="lightbox-nav lightbox-next btn btn-light rounded-circle"
+        aria-label="Next photo"
+        (click)="nextPhoto(); $event.stopPropagation()"
+      >
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    }
+  </div>
+}
